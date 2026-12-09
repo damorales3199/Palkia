@@ -1,0 +1,124 @@
+extends ../layouts/main.pug
+
+include ../partials/brand-mark.pug
+
+block content
+  a.skip-link(href="#contenido") Saltar al contenido
+
+  .role-dashboard-shell(class=`role-preview-${activeRole}`)
+    aside.role-dashboard-sidebar
+      a.brand.role-dashboard-brand(href="/" aria-label="Palkia Unova, inicio")
+        +brandMark(activeRole)
+        span.brand-name
+          strong Palkia
+          span Unova
+
+      p.role-sidebar-label Perfiles
+      nav.role-switcher(aria-label="Cambiar perfil")
+        each roleConfig, roleName in previewRoles
+          a.role-switch-link(href=`/roles/${roleName}` class=activeRole === roleName ? 'is-active' : '')
+            +brandMark(roleName)
+            span= roleConfig.label
+
+      p.role-sidebar-label Módulos
+      nav.role-module-nav(aria-label=`Módulos de ${roles[activeRole].label}`)
+        each item in navItems
+          a.role-dashboard-link(href=item.previewPath class=activeSection === item.section ? 'is-active' : '')
+            span.nav-indicator(aria-hidden="true")
+            span= item.label
+            if activeSection === item.section
+              span.role-nav-current(aria-label="Sección actual")
+
+      .role-sidebar-footer
+        a(href="/") ← Volver al sitio
+        span Palkia Unova · Vista previa
+
+    .role-dashboard-workspace
+      header.role-dashboard-topbar
+        .role-topbar-title
+          p.eyebrow= roles[activeRole].label
+          h1= activeItem.label
+        .role-topbar-actions
+          span.role-demo-badge Vista de demostración
+          button.button.button-primary(type="button" data-open-auth) Iniciar sesión
+
+      main.role-dashboard-content#contenido
+        .role-welcome
+          div
+            p.eyebrow= activeSection === 'dashboard' ? 'Panel principal' : 'Módulo'
+            h2= activeSection === 'dashboard' ? `Hola, ${roles[activeRole].label}` : activeItem.label
+            p= activeSection === 'dashboard' ? rolePreview.welcome : sectionPreview.description
+          .role-dashboard-emblem(aria-hidden="true")
+            img(src="/img/palkia-mark-orbit.svg" alt="")
+
+        p.role-demo-notice(role="note")
+          strong Ejemplo visual.
+          |  Los valores y registros son ilustrativos; inicia sesión para consultar la información real de tu cuenta.
+
+        if activeSection === 'dashboard'
+          section.role-dashboard-metrics(aria-label="Indicadores del panel")
+            each metric in rolePreview.metrics
+              article.role-dashboard-metric
+                span.role-metric-emblem(aria-hidden="true")
+                  img(src="/img/palkia-mark-orbit.svg" alt="")
+                span.role-dashboard-metric-label= metric.label
+                strong= metric.value
+                small= metric.note
+
+          section.role-dashboard-panel(aria-labelledby="role-activity-title")
+            .role-panel-heading
+              div
+                p.eyebrow Actividad reciente
+                h2#role-activity-title Resumen del día
+              span.role-period Hoy
+            .role-preview-table-wrap
+              table.role-preview-table
+                thead
+                  tr
+                    th(scope="col") Hora
+                    th(scope="col") Actividad
+                    th(scope="col") Referencia
+                    th(scope="col") Parqueadero
+                tbody
+                  each row in rolePreview.activityRows
+                    tr
+                      each cell in row
+                        td= cell
+
+          section.role-dashboard-panel(aria-labelledby="role-shortcuts-title")
+            .role-panel-heading
+              div
+                p.eyebrow Navegación
+                h2#role-shortcuts-title Tus módulos
+            .role-shortcut-grid
+              each item in navItems
+                a.role-shortcut(href=item.previewPath class=activeSection === item.section ? 'is-active' : '')
+                  span.role-shortcut-mark(aria-hidden="true")
+                    img(src="/img/palkia-mark-orbit.svg" alt="")
+                  strong= item.label
+                  span Ver sección →
+        else
+          section.role-dashboard-panel.role-module-detail(aria-labelledby="role-section-title")
+            .role-panel-heading
+              div
+                p.eyebrow= roles[activeRole].label
+                h2#role-section-title= activeItem.label
+              span.role-period Datos de ejemplo
+            .role-preview-table-wrap
+              table.role-preview-table
+                thead
+                  tr
+                    each column in sectionPreview.columns
+                      th(scope="col")= column
+                tbody
+                  each row in sectionPreview.rows
+                    tr
+                      each cell in row
+                        td= cell
+          section.role-module-footer(aria-label="Acceso al panel real")
+            div
+              strong ¿Necesitas gestionar estos datos?
+              span Inicia sesión con una cuenta autorizada para acceder a las funciones reales.
+            button.button.button-primary(type="button" data-open-auth) Iniciar sesión
+
+    include ../partials/auth-dialog.pug

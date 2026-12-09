@@ -1,0 +1,18 @@
+include ./brand-mark.pug
+
+a.skip-link(href="#contenido") Saltar al contenido
+
+header.site-header
+  .container
+    nav.site-nav(aria-label="Navegación principal")
+      a.brand(href="/" aria-label="Palkia Unova, inicio")
+        +brandMark(activePage || 'home')
+        span.brand-name
+          strong Palkia
+          span Unova
+      .nav-links
+        a(href="/" aria-current=activePage === 'home' ? 'page' : null) Inicio
+        a(href="/empresa" aria-current=activePage === 'company' ? 'page' : null) Empresa
+        a(href="/servicios" aria-current=activePage === 'services' ? 'page' : null) Servicios
+        a(href="/roles" aria-current=activePage === 'roles' ? 'page' : null) Roles
+        button.nav-contact(type="button" data-open-auth) Iniciar sesión

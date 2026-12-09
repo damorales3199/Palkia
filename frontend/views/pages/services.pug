@@ -1,0 +1,111 @@
+extends ../layouts/main.pug
+
+block content
+  .site-shell
+    include ../partials/site-header.pug
+
+    main#contenido
+      section.page-hero(aria-labelledby="services-title")
+        .container.page-hero-grid
+          .page-hero-copy
+            p.eyebrow Servicios
+            h1#services-title Todo lo que necesitas para estacionar con tranquilidad.
+            p.page-lead Conoce las opciones de parqueo y las herramientas que ayudan a organizar cada visita a Palkia Unova.
+            button.button.button-primary(type="button" data-open-auth) Acceder o crear cuenta
+          .services-hero-card
+            span.services-hero-label PALKIA UNOVA
+            strong Autos y motos
+            span Registro de llegada, espacio y salida
+
+      section.services(aria-labelledby="offerings-title" data-reveal)
+        .container
+          .section-heading
+            p.eyebrow Soluciones de estacionamiento
+            h2#offerings-title Servicios para cada etapa de tu visita.
+            p.section-description Desde registrar tu vehículo hasta consultar el historial del servicio.
+          .service-grid.service-grid-detail
+            details.service-card.service-card-expandable(data-reveal style="--stagger: 0")
+              summary.service-card-trigger
+                span.service-card-top
+                  span.service-number 01
+                  span.service-card-toggle
+                    span.service-card-toggle-open Ver detalles
+                    span.service-card-toggle-close Cerrar detalles
+                h3.service-card-title Parqueo para autos y motos
+                span.service-card-teaser Espacios organizados según el tipo de vehículo y la disponibilidad.
+              .service-card-details
+                p El parqueadero cuenta con espacios configurados para autos y motos. Al registrar una entrada, el equipo asigna un espacio compatible y el sistema confirma que esté disponible.
+                ul
+                  li El espacio cambia a ocupado durante la estadía.
+                  li Al registrar la salida, vuelve a estar disponible y queda actualizado el registro de ocupación.
+            details.service-card.service-card-expandable.service-card-featured
+              summary.service-card-trigger
+                span.service-card-top
+                  span.service-number 02
+                  span.service-card-toggle
+                    span.service-card-toggle-open Ver detalles
+                    span.service-card-toggle-close Cerrar detalles
+                h3.service-card-title Reserva de llegada
+                span.service-card-teaser Programa tu llegada con tu vehículo, parqueadero y espacio.
+              .service-card-details
+                p Desde tu cuenta, selecciona uno de tus vehículos, un parqueadero, un espacio compatible y la fecha y hora previstas.
+                ul
+                  li La reserva corresponde a una hora de llegada; no define la duración de la estadía.
+                  li Cuando el equipo registra la entrada en el minuto reservado, la reserva queda vinculada al movimiento y marcada como utilizada.
+            details.service-card.service-card-expandable
+              summary.service-card-trigger
+                span.service-card-top
+                  span.service-number 03
+                  span.service-card-toggle
+                    span.service-card-toggle-open Ver detalles
+                    span.service-card-toggle-close Cerrar detalles
+                h3.service-card-title Control de entradas y salidas
+                span.service-card-teaser Sigue el movimiento del vehículo desde su llegada hasta su salida.
+              .service-card-details
+                p El personal registra el vehículo, el parqueadero y un espacio disponible al momento de la entrada. El sistema guarda la hora y actualiza el espacio como ocupado.
+                ul
+                  li En la salida se cierra el movimiento asociado al vehículo.
+                  li El espacio se libera y el registro queda disponible para consultar el historial del servicio.
+            details.service-card.service-card-expandable
+              summary.service-card-trigger
+                span.service-card-top
+                  span.service-number 04
+                  span.service-card-toggle
+                    span.service-card-toggle-open Ver detalles
+                    span.service-card-toggle-close Cerrar detalles
+                h3.service-card-title Tarifas y facturación
+                span.service-card-teaser El cobro se calcula con la tarifa por hora configurada para cada vehículo.
+              .service-card-details
+                p Al registrar la salida, el sistema aplica la tarifa por hora configurada para el tipo de vehículo y genera el registro de factura.
+                ul
+                  li Cada hora iniciada se cuenta como una hora completa, con un mínimo de una hora.
+                  li Se registra el método de pago indicado; el sistema no procesa pagos externos.
+
+      section.service-process(aria-labelledby="process-title" data-reveal)
+        .container
+          .section-heading
+            p.eyebrow Una visita organizada
+            h2#process-title Así funciona.
+          .service-process-grid
+            article.process-card(data-reveal style="--stagger: 0")
+              span.process-step 1
+              h3 Registra tu vehículo
+              p Crea tu cuenta y guarda los datos del vehículo que vas a estacionar.
+            article.process-card(data-reveal style="--stagger: 1")
+              span.process-step 2
+              h3 Solicita tu reserva
+              p Selecciona el parqueadero, el espacio y la hora prevista de llegada.
+            article.process-card(data-reveal style="--stagger: 2")
+              span.process-step 3
+              h3 Consulta tu historial
+              p Revisa tus reservas y los movimientos asociados a tu vehículo.
+
+      section.closing(aria-labelledby="services-cta-title")
+        .container.closing-inner
+          div
+            p.eyebrow Empieza aquí
+            h2#services-cta-title Gestiona tu visita desde tu cuenta.
+          button.button.button-light(type="button" data-open-auth) Iniciar sesión o registrarme
+
+    include ../partials/site-footer.pug
+    include ../partials/auth-dialog.pug

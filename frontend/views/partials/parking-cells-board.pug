@@ -1,0 +1,123 @@
+section.cells-board-section(
+  id="cells-board-root"
+  data-mode=(boardMode || 'dashboard')
+  data-role=(role || (currentUser ? currentUser.role : 'public'))
+  data-endpoint=(boardMode === 'public' ? '/api/public/occupancy' : '/api/spaces/map')
+  aria-labelledby="cells-board-title"
+)
+  if spacesMap
+    script(type="application/json" id="cells-board-initial")!= JSON.stringify(spacesMap).replace(/</g, '\\u003c')
+
+  .cells-board-header
+    .cells-board-title-group
+      p.eyebrow Monitoreo en vivo
+      h2#cells-board-title= boardTitle || 'Mapa interactivo de celdas'
+      p.cells-board-subtitle= boardSubtitle || 'Visualiza el estado de cada celda en tiempo real, filtra por zona o vehículo y gestiona ocupaciones al instante.'
+    .cells-live-controls
+      span.live-pill(data-live-indicator)
+        span.live-dot(aria-hidden="true")
+        span(data-live-text) En vivo
+      label.auto-sync-toggle
+        input(type="checkbox" data-auto-sync checked)
+        span Auto-sincronizar
+      button.button.button-secondary.cells-refresh-btn(type="button" data-refresh-cells)
+        span.refresh-icon(aria-hidden="true") ↻
+        span Actualizar
+      .cells-status-summary(data-cells-result-count aria-live="polite") Preparando disponibilidad...
+
+  .cells-analytics-grid
+    article.cells-analytics-card.cells-donut-card
+      .donut-wrap
+        svg.occupancy-donut(viewBox="0 0 140 140" aria-hidden="true")
+          circle.donut-track(cx="70" cy="70" r="54")
+          circle.donut-segment.is-available(cx="70" cy="70" r="54" data-donut-available)
+          circle.donut-segment.is-reserved(cx="70" cy="70" r="54" data-donut-reserved)
+          circle.donut-segment.is-occupied(cx="70" cy="70" r="54" data-donut-occupied)
+        .donut-center
+          strong(data-occupancy-pct) 0%
+          span Ocupación
+      .donut-legend
+        .legend-item
+          span.legend-swatch.is-available
+          span Disponibles
+          strong(data-count-available) 0
+        .legend-item
+          span.legend-swatch.is-occupied
+          span Ocupadas
+          strong(data-count-occupied) 0
+        .legend-item
+          span.legend-swatch.is-reserved
+          span Reservadas
+          strong(data-count-reserved) 0
+        .legend-item.legend-total
+          span.legend-swatch.is-total
+          span Total de celdas
+          strong(data-count-total) 0
+
+    article.cells-analytics-card.cells-breakdown-card
+      .breakdown-header
+        p.eyebrow Capacidad por vehículo
+        h3 Distribución de zonas
+      .breakdown-bars
+        .breakdown-row
+          .breakdown-label
+            span Automóviles
+            strong(data-auto-summary) 0 / 0 libres
+          .breakdown-track
+            .breakdown-fill.is-auto(data-auto-bar style="width: 0%")
+        .breakdown-row
+          .breakdown-label
+            span Motocicletas
+            strong(data-moto-summary) 0 / 0 libres
+          .breakdown-track
+            .breakdown-fill.is-moto(data-moto-bar style="width: 0%")
+      p.breakdown-updated(data-last-updated) Sincronizando celdas...
+
+  .cells-toolbar
+    .cells-lot-tabs(role="tablist" aria-label="Parqueaderos" data-lot-tabs)
+    .cells-filters
+      .filter-pills(role="group" aria-label="Filtrar por estado")
+        button.filter-pill.is-active(type="button" data-filter-status="all") Todas
+        button.filter-pill(type="button" data-filter-status="disponible") Disponibles
+        button.filter-pill(type="button" data-filter-status="ocupado") Ocupadas
+        button.filter-pill(type="button" data-filter-status="reservado") Reservadas
+      .filter-pills(role="group" aria-label="Filtrar por tipo")
+        button.filter-pill.is-active(type="button" data-filter-type="all") Todos
+        button.filter-pill(type="button" data-filter-type="auto") Autos
+        button.filter-pill(type="button" data-filter-type="moto") Motos
+      .cells-search-wrap
+        label.sr-only(for="cells-search-input") Buscar celda o placa
+        input#cells-search-input.cells-search-input(
+          type="search"
+          placeholder="Buscar #celda o placa..."
+          data-cells-search
+        )
+      .cells-legend(aria-label="Leyenda de estados")
+        span.legend-item
+          i.legend-swatch.is-available(aria-hidden="true")
+          | Disponible
+        span.legend-item
+          i.legend-swatch.is-occupied(aria-hidden="true")
+          | Ocupada
+        span.legend-item
+          i.legend-swatch.is-reserved(aria-hidden="true")
+          | Reservada
+
+  .cells-canvas-wrap(data-cells-canvas)
+    .cells-loading-skeleton
+      .skeleton-tile
+      .skeleton-tile
+      .skeleton-tile
+      .skeleton-tile
+      .skeleton-tile
+      .skeleton-tile
+
+  dialog.cell-inspector-dialog#cell-inspector-dialog(aria-labelledby="inspector-title")
+    .cell-inspector-panel
+      button.auth-close(type="button" aria-label="Cerrar inspector" data-close-inspector) ×
+      .inspector-header
+        span.inspector-badge(data-inspector-badge) Disponible
+        h3#inspector-title(data-inspector-title) Celda #01
+        p.inspector-subtitle(data-inspector-subtitle) Parqueadero
+      .inspector-details(data-inspector-details)
+      .inspector-actions(data-inspector-actions)

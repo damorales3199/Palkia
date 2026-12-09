@@ -1,0 +1,37 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Palkia Unova — Orbit</title>
+  <desc>Símbolo abstracto de circulación inteligente y control de parqueaderos</desc>
+  <defs>
+    <linearGradient id="orbitBg" x1="52" y1="38" x2="456" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101A3A"/><stop offset="0.5" stop-color="#182B59"/><stop offset="1" stop-color="#32115E"/>
+    </linearGradient>
+    <linearGradient id="orbitLane" x1="101" y1="120" x2="411" y2="406" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/><stop offset="0.45" stop-color="#A78BFA"/><stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="orbitCore" x1="206" y1="184" x2="320" y2="326" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#BAE6FD"/><stop offset="1" stop-color="#67E8F9"/>
+    </linearGradient>
+    <filter id="orbitShadow" x="-40%" y="-40%" width="180%" height="190%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="17" flood-color="#050A20" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="142" fill="url(#orbitBg)"/>
+  <path d="M86 256C86 162.1 162.1 86 256 86C349.9 86 426 162.1 426 256C426 349.9 349.9 426 256 426C162.1 426 86 349.9 86 256Z" stroke="#93C5FD" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M113 165C158 103 237 79 309 102C388 127 430 209 412 284" stroke="#67E8F9" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round"/>
+
+  <g filter="url(#orbitShadow)">
+    <path d="M147 175C180 137 237 124 285 141C338 160 369 209 361 261C353 315 307 356 252 359C199 362 153 329 139 282" stroke="url(#orbitLane)" stroke-width="30" stroke-linecap="round"/>
+    <path d="M365 337C332 375 275 388 227 371C174 352 143 305 151 253C159 199 205 158 260 155C313 152 359 185 374 232" stroke="url(#orbitLane)" stroke-width="30" stroke-linecap="round"/>
+    <path d="M127 316C108 266 118 210 153 170C188 130 243 112 295 127C346 142 384 180 395 231" stroke="#F8FAFC" stroke-opacity="0.9" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <path d="M256 190L322 256L256 322L190 256L256 190Z" fill="#0F1D42" stroke="url(#orbitCore)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 222L290 256L256 290L222 256L256 222Z" fill="url(#orbitCore)"/>
+  <circle cx="256" cy="256" r="13" fill="#172554"/>
+  <circle cx="256" cy="256" r="5" fill="#E0F2FE"/>
+
+  <circle cx="382" cy="130" r="22" fill="#67E8F9" fill-opacity="0.14" stroke="#A5F3FC" stroke-width="4"/>
+  <circle cx="382" cy="130" r="7" fill="#CFFAFE"/>
+  <path d="M382 95V84M417 130H428M407 105L415 97M357 105L349 97" stroke="#A5F3FC" stroke-width="5" stroke-linecap="round"/>
+</svg>

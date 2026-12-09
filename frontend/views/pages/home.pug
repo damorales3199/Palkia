@@ -1,0 +1,164 @@
+extends ../layouts/main.pug
+
+block content
+  .site-shell
+    include ../partials/site-header.pug
+
+    main#contenido
+      section.hero#inicio(aria-labelledby="hero-title")
+        .container.hero-grid
+          .hero-copy
+            p.eyebrow Parqueadero Palkia Unova
+            h1#hero-title Tu lugar para estacionar y #[span seguir tu camino.]
+            p.hero-description Espacios para autos y motos, con una experiencia organizada desde la llegada hasta la salida.
+            .hero-actions
+              a.button.button-primary(href="/servicios")
+                | Conoce nuestros servicios
+                span(aria-hidden="true") →
+              button.button.button-secondary(type="button" data-open-auth)
+                | Reserva tu llegada
+              a.text-link(href="/empresa") Conoce la empresa
+          .hero-visual(aria-hidden="true")
+            .hero-showcase-card
+              .hero-showcase-glow
+              svg.hero-garage-svg(viewBox="0 0 520 380" fill="none" xmlns="http://www.w3.org/2000/svg")
+                defs
+                  linearGradient#garageBg(x1="0" y1="0" x2="520" y2="380" gradientUnits="userSpaceOnUse")
+                    stop(offset="0%" stop-color="#190836")
+                    stop(offset="55%" stop-color="#280b52")
+                    stop(offset="100%" stop-color="#120426")
+                  linearGradient#neonStrip(x1="40" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse")
+                    stop(offset="0%" stop-color="#06b6d4")
+                    stop(offset="50%" stop-color="#a855f7")
+                    stop(offset="100%" stop-color="#ec4899")
+                  linearGradient#bayFloor(x1="0" y1="160" x2="0" y2="380" gradientUnits="userSpaceOnUse")
+                    stop(offset="0%" stop-color="#230b47")
+                    stop(offset="100%" stop-color="#120424")
+                rect(width="520" height="380" rx="24" fill="url(#garageBg)")
+                path(d="M0 185L520 185L520 380L0 380Z" fill="url(#bayFloor)")
+                //- Ceiling neon strips
+                rect(x="48" y="34" width="424" height="5" rx="2.5" fill="url(#neonStrip)" opacity="0.9")
+                rect(x="84" y="66" width="352" height="4" rx="2" fill="url(#neonStrip)" opacity="0.55")
+                rect(x="124" y="96" width="272" height="3" rx="1.5" fill="#a855f7" opacity="0.4")
+                //- Perspective parking bay lines
+                path(d="M90 185L25 365M175 185L140 365M260 185L260 365M345 185L380 365M430 185L495 365" stroke="#c084fc" stroke-opacity="0.35" stroke-width="2.2" stroke-dasharray="8 6")
+                //- Overhead sensor lights (green = libre, purple = ocupado, amber = reservado)
+                circle.sensor-pulse(cx="125" cy="140" r="5" fill="#10b981")
+                circle.sensor-pulse-delayed(cx="218" cy="140" r="5" fill="#a855f7")
+                circle.sensor-pulse(cx="302" cy="140" r="5" fill="#10b981")
+                circle.sensor-pulse-delayed(cx="395" cy="140" r="5" fill="#f59e0b")
+                //- Stylized parked car in bay 2
+                g.hero-car-silhouette
+                  rect(x="176" y="218" width="76" height="92" rx="18" fill="#4c1d95" stroke="#c084fc" stroke-width="2")
+                  rect(x="186" y="232" width="56" height="24" rx="8" fill="#1e0b3b")
+                  rect(x="186" y="282" width="56" height="16" rx="6" fill="#1e0b3b")
+                  rect(x="182" y="304" width="14" height="4" rx="2" fill="#ec4899")
+                  rect(x="232" y="304" width="14" height="4" rx="2" fill="#ec4899")
+                //- Stylized motorcycle in bay 4
+                g.hero-moto-silhouette
+                  rect(x="388" y="240" width="24" height="58" rx="12" fill="#3b0764" stroke="#f59e0b" stroke-width="2")
+                  circle(cx="400" cy="248" r="4" fill="#fbbf24")
+                //- Intelligent control hub: live network of parking cells
+                g(transform="translate(222, 62)")
+                  rect(width="76" height="76" rx="20" fill="#111a3d" stroke="url(#neonStrip)" stroke-width="2.5")
+                  rect(x="12" y="13" width="52" height="34" rx="8" fill="#182653" stroke="#93c5fd" stroke-opacity="0.35")
+                  path(d="M18 35H26L31 25L36 38L42 28L47 32H58" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round")
+                  circle(cx="31" cy="25" r="2.5" fill="#cffafe")
+                  circle(cx="36" cy="38" r="2.5" fill="#a78bfa")
+                  circle(cx="47" cy="32" r="2.5" fill="#f472b6")
+                  path(d="M22 57H54M29 63H47" stroke="#c4b5fd" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round")
+                  circle(cx="58" cy="15" r="4" fill="#67e8f9")
+                  circle(cx="58" cy="15" r="7" stroke="#67e8f9" stroke-opacity="0.3" stroke-width="2")
+              .hero-control-actions(aria-label="Acciones del control inteligente")
+                button.hero-control-action(type="button" data-hero-map-filter="disponible" aria-controls="mapa-celdas")
+                  span.hero-control-value(data-hero-count="available") —
+                  span espacios libres
+                  span(aria-hidden="true") →
+                button.hero-control-action(type="button" data-hero-map-filter="ocupado" aria-controls="mapa-celdas")
+                  span.hero-control-value(data-hero-count="occupied") —
+                  span ocupados
+                  span(aria-hidden="true") →
+              .hero-showcase-hud
+                .hud-badge
+                  span.live-dot(aria-hidden="true")
+                  strong PALKIA UNOVA
+                .hud-stats
+                  span Autos &amp; Motos
+                  span Control inteligente 24/7
+
+      section.home-highlights(aria-label="Lo que encontrarás en Palkia Unova")
+        .container.home-highlights-grid
+          article.home-highlight(data-reveal style="--stagger: 0")
+            span.home-highlight-icon(aria-hidden="true") 01
+            div
+              h2 Para autos y motos
+              p Opciones organizadas por tipo de vehículo.
+          article.home-highlight(data-reveal style="--stagger: 1")
+            span.home-highlight-icon(aria-hidden="true") 02
+            div
+              h2 Reserva tu llegada
+              p Registra el vehículo y la hora prevista.
+          article.home-highlight(data-reveal style="--stagger: 2")
+            span.home-highlight-icon(aria-hidden="true") 03
+            div
+              h2 Acceso organizado
+              p Registro de entradas, salidas y cobros.
+
+      section.home-trust-strip(aria-label="Indicadores de confianza" data-reveal)
+        .container.home-trust-grid
+          .home-trust-item
+            strong 24/7
+            span Monitoreo operativo
+          .home-trust-item
+            strong En vivo
+            span Disponibilidad actualizada
+          .home-trust-item
+            strong 5 perfiles
+            span Una experiencia por rol
+
+      section#mapa-celdas.home-cells-section(aria-label="Disponibilidad de celdas en vivo" data-reveal)
+        .container
+          - var boardMode = 'public'
+          - var role = 'public'
+          - var boardTitle = 'Disponibilidad de celdas en tiempo real'
+          - var boardSubtitle = 'Explora nuestras zonas para autos y motos, filtra por disponibilidad y selecciona una celda libre para reservar.'
+          include ../partials/parking-cells-board.pug
+
+      section#roles.role-preview(aria-labelledby="roles-title" data-reveal)
+        .container
+          .section-heading
+            p.eyebrow Accesos por perfil
+            h2#roles-title Cada rol, una forma clara de trabajar.
+            p.section-description Abre un perfil para conocer sus módulos y responsabilidades dentro del parqueadero.
+          .role-preview-grid
+            details.role-preview-card(data-reveal style="--stagger: 0")
+              summary
+                span.role-preview-number 01
+                span.role-preview-name Cliente
+              .role-preview-body
+                p Consulta tus vehículos, crea reservas y revisa el historial de tus visitas.
+                span Vehículos · Reservas · Historial
+            details.role-preview-card(data-reveal style="--stagger: 1")
+              summary
+                span.role-preview-number 02
+                span.role-preview-name Operador
+              .role-preview-body
+                p Registra ingresos y salidas, controla espacios y consulta facturas.
+                span Accesos · Espacios · Facturación
+            details.role-preview-card(data-reveal style="--stagger: 2")
+              summary
+                span.role-preview-number 03
+                span.role-preview-name Vigilante
+              .role-preview-body
+                p Supervisa los accesos y reporta novedades relacionadas con el parqueadero.
+                span Accesos · Espacios · Incidentes
+            details.role-preview-card(data-reveal style="--stagger: 3")
+              summary
+                span.role-preview-number 04
+                span.role-preview-name Administrador
+              .role-preview-body
+                p Configura usuarios, roles, tarifas y la infraestructura de los parqueaderos.
+                span Usuarios · Roles · Tarifas · Parqueaderos
+
+    include ../partials/site-footer.pug
+    include ../partials/auth-dialog.pug

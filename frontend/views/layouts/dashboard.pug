@@ -1,0 +1,55 @@
+extends ./main.pug
+
+include ../partials/brand-mark.pug
+
+block append stylesheets
+  link(rel="stylesheet" href="/css/dashboard.css")
+
+block content
+  .dashboard-shell(class=`role-${role || 'default'}`)
+    aside.dashboard-sidebar
+      a.brand.dashboard-brand(href="/")
+        +brandMark(currentUser ? currentUser.role : 'home')
+        span.brand-name
+          strong Palkia
+          span Unova
+      .dashboard-role-seal(aria-label=`Rol ${roleLabel}`)
+        span= roleLabel.charAt(0)
+        strong= roleLabel
+      .sidebar-caption Área de trabajo
+      nav.dashboard-nav(aria-label="Navegación del panel")
+        each item in navItems
+          a.dashboard-nav-link(href=item.path class=currentUrl === item.path ? 'is-active' : '')
+            span.nav-indicator(aria-hidden="true")
+            span= item.label
+      .sidebar-footer
+        .sidebar-session
+          span.sidebar-session-dot(aria-hidden="true")
+          div
+            span.sidebar-session-label Sesión activa
+            span.sidebar-role= roleLabel
+        a.sidebar-home(href="/") Volver al sitio
+
+    .dashboard-workspace
+      header.dashboard-topbar
+        .dashboard-heading
+          p.dashboard-kicker= roleLabel
+          h1= pageTitle
+        .account-controls
+          span.account-status
+            span.account-status-dot(aria-hidden="true")
+            | Operativo
+          .account-summary
+            strong= currentUser.name
+            span= currentUser.email
+          button.button.button-secondary(type="button" data-logout) Cerrar sesión
+
+      main.dashboard-content
+        if pageDescription
+          p.dashboard-description= pageDescription
+        if notice
+          p.dashboard-notice(role="status")= notice
+        block page_content
+
+block append scripts
+  script(src="/js/dashboard.js" defer)

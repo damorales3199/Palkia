@@ -1,0 +1,201 @@
+extends ../layouts/dashboard.pug
+
+block page_content
+  section.metric-grid(aria-label="Indicadores principales")
+    each metric, idx in metrics
+      article.metric-card(style=`--stagger: ${idx}`)
+        span.metric-label= metric.label
+        strong.metric-value(data-count-up=metric.value)= metric.value
+
+  if role === 'administrador' || role === 'supervisor'
+    figure.admin-metric-chart(aria-labelledby="admin-chart-title")
+      figcaption.admin-chart-caption
+        div
+          p.eyebrow Resumen general
+          h2#admin-chart-title= role === 'supervisor' ? 'Indicadores operativos' : 'Indicadores principales'
+        p.admin-chart-note Barras proporcionales al indicador de mayor valor; el total exacto aparece junto a cada nombre.
+      .admin-chart-list
+        each metric, idx in chartMetrics
+          .admin-chart-row(style=`--stagger: ${idx}`)
+            .admin-chart-label
+              span= metric.label
+              strong(data-count-up=metric.value)= metric.value
+            .admin-chart-track(
+              role="meter"
+              aria-label=metric.label
+              aria-valuemin="0"
+              aria-valuemax=chartScale
+              aria-valuenow=metric.value
+            )
+              span.admin-chart-fill(style=`width: ${metric.barWidth}%;`)
+
+  if role === 'cliente'
+    section.role-workstation-grid(aria-label="Herramientas del cliente")
+      article.data-panel.workstation-card
+        .workstation-header
+          div
+            p.eyebrow Mis vehículos
+            h2 Registrar vehículo rápido
+          a.text-link(href="/cliente/vehiculos") Ver todos
+        form#client-vehicle-create.admin-user-form
+          .admin-user-fields
+            .form-field
+              label(for="ov-vehicle-plate") Placa
+              input#ov-vehicle-plate(type="text" name="plate" minlength="4" maxlength="10" pattern="[A-Za-z0-9\\x2d]{4,10}" placeholder="Ej. ABC123" required)
+            .form-field
+              label(for="ov-vehicle-type") Tipo
+              select#ov-vehicle-type(name="type" required)
+                option(value="auto") Automóvil
+                option(value="moto") Motocicleta
+            .form-field
+              label(for="ov-vehicle-brand") Marca
+              input#ov-vehicle-brand(type="text" name="brand" maxlength="80" placeholder="Ej. Mazda" required)
+            .form-field
+              label(for="ov-vehicle-model") Modelo
+              input#ov-vehicle-model(type="text" name="model" maxlength="100" placeholder="Ej. 3 Touring" required)
+          button.button.button-primary(type="submit") Guardar vehículo
+
+      article.data-panel.workstation-card
+        .workstation-header
+          div
+            p.eyebrow Próximas llegadas
+            h2 Reservas activas
+          a.text-link(href="/cliente/reservas") Nueva reserva
+        if roleExtras && roleExtras.reservations && roleExtras.reservations.length
+          .workstation-list
+            each resItem in roleExtras.reservations
+              .workstation-row
+                div
+                  strong= `${resItem.placa} · ${resItem.espacio}`
+                  span= `${resItem.parqueadero} · ${resItem.fecha}`
+                span.status-pill= resItem.estado
+        else
+          p.empty-state No tienes reservas activas. Haz clic en una celda libre del mapa abajo para reservar.
+
+  if role === 'operador' && roleExtras && roleExtras.openMovements && roleExtras.openMovements.length
+    section.data-panel(aria-labelledby="open-movements-title")
+      .workstation-header
+        div
+          p.eyebrow Salida rápida
+          h2#open-movements-title Vehículos actualmente en el parqueadero
+        a.text-link(href="/operador/accesos") Ver todos los accesos
+      .table-scroll
+        table.data-table
+          thead
+            tr
+              th(scope="col") Placa
+              th(scope="col") Tipo
+              th(scope="col") Parqueadero
+              th(scope="col") Espacio
+              th(scope="col") Entrada
+              th(scope="col") Registrar salida
+          tbody
+            each mov in roleExtras.openMovements
+              tr
+                td= mov.placa
+                td= mov.tipo
+                td= mov.parqueadero
+                td= mov.espacio
+                td= mov.entrada
+                td
+                  form.resource-action-form.inline-checkout-form(data-endpoint=`/api/operator/access/${mov.movimiento}/checkout` data-method="POST")
+                    label.sr-only(for=`ov-pay-${mov.movimiento}`) Método de pago
+                    select(id=`ov-pay-${mov.movimiento}` name="paymentMethod" required)
+                      option(value="efectivo") Efectivo
+                      option(value="tarjeta") Tarjeta
+                      option(value="transferencia") Transferencia
+                    button.button.button-secondary(type="submit") Salida y factura
+
+  if role === 'vigilante'
+    section.role-workstation-grid(aria-label="Centro de vigilancia")
+      article.data-panel.workstation-card
+        .workstation-header
+          div
+            p.eyebrow Reporte inmediato
+            h2 Reportar incidente
+          a.text-link(href="/vigilante/incidentes") Ver historial
+        if roleExtras && roleExtras.parkingLots && roleExtras.parkingLots.length
+          form#vigilante-incident-create.admin-user-form
+            .form-field
+              label(for="ov-incident-parking") Parqueadero
+              select#ov-incident-parking(name="parkingId" required)
+                each parking in roleExtras.parkingLots
+                  option(value=parking.id)= parking.nombre
+            .form-field
+              label(for="ov-incident-description") Descripción de la novedad
+              textarea#ov-incident-description(name="description" minlength="5" maxlength="2000" rows="3" placeholder="Describe el incidente o novedad observada..." required)
+            button.button.button-primary(type="submit") Registrar incidente
+        else
+          p.empty-state Configura un parqueadero antes de reportar incidentes.
+
+      article.data-panel.workstation-card
+        .workstation-header
+          div
+            p.eyebrow Bitácora
+            h2 Incidentes recientes
+          a.text-link(href="/vigilante/incidentes") Ver todos
+        if roleExtras && roleExtras.incidents && roleExtras.incidents.length
+          .workstation-list
+            each inc in roleExtras.incidents
+              .workstation-row
+                div
+                  strong= inc.parqueadero
+                  span= inc.descripcion
+                span.status-pill= inc.fecha
+        else
+          p.empty-state Sin novedades reportadas recientemente.
+
+  if role === 'supervisor' && roleExtras
+    section.role-workstation-grid(aria-label="Resumen de supervisión")
+      article.data-panel.workstation-card
+        .workstation-header
+          div
+            p.eyebrow Personal
+            h2 Equipo operativo
+          a.text-link(href="/supervisor/equipo") Ver equipo
+        if roleExtras.team && roleExtras.team.length
+          .workstation-list
+            each member in roleExtras.team
+              .workstation-row
+                div
+                  strong= member.nombre
+                  span= member.correo
+                span.status-pill= member.rol
+        else
+          p.empty-state No hay colaboradores registrados.
+
+      article.data-panel.workstation-card
+        .workstation-header
+          div
+            p.eyebrow Facturación diaria
+            h2 Últimos reportes
+          a.text-link(href="/supervisor/reportes") Ver reportes
+        if roleExtras.reports && roleExtras.reports.length
+          .workstation-list
+            each rep in roleExtras.reports
+              .workstation-row
+                div
+                  strong= rep.fecha
+                  span= `${rep.facturas} facturas`
+                span.status-pill= `$${rep.ingresos}`
+        else
+          p.empty-state Aún no hay facturación registrada.
+
+  - var boardMode = 'dashboard'
+  - var boardTitle = role === 'cliente' ? 'Disponibilidad de celdas para reservar' : 'Mapa interactivo de celdas'
+  - var boardSubtitle = role === 'operador' ? 'Haz clic en cualquier celda libre u ocupada para registrar ingresos o salidas al instante.' : role === 'cliente' ? 'Explora las celdas libres en tiempo real y haz clic en una para iniciar tu reserva.' : 'Consulta la ocupación en tiempo real por parqueadero, zona y tipo de vehículo.'
+  include ../partials/parking-cells-board.pug
+
+  section.dashboard-section(aria-labelledby="quick-links-title")
+    .section-heading.compact-heading
+      p.eyebrow Accesos directos
+      h2#quick-links-title Tus módulos
+    if quickLinks.length
+      .quick-link-grid
+        each link, idx in quickLinks
+          a.quick-link-card(href=link.path style=`--stagger: ${idx}`)
+            span.quick-link-mark(aria-hidden="true") →
+            strong= link.label
+            span Abrir sección
+    else
+      p.empty-state No hay otros módulos asignados a tu cuenta.

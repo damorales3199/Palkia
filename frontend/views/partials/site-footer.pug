@@ -1,0 +1,15 @@
+include ./brand-mark.pug
+
+footer.site-footer
+  .container.footer-inner
+    a.brand.brand-footer(href="/" aria-label="Palkia Unova, inicio")
+      +brandMark(activePage || 'home')
+      span.brand-name
+        strong Palkia
+        span Unova
+    nav.footer-nav(aria-label="Enlaces del pie de página")
+      a(href="/") Inicio
+      a(href="/empresa") Empresa
+      a(href="/servicios") Servicios
+      a(href="/roles") Roles
+    p © Palkia Unova · Parqueadero Inteligente

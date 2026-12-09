@@ -1,0 +1,181 @@
+include ./brand-mark.pug
+
+dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-title")
+  .auth-fullscreen-shell
+    aside.auth-showcase
+      .auth-showcase-top
+        a.brand.auth-showcase-brand(href="/")
+          +brandMark('home')
+          span.brand-name
+            strong Palkia
+            span Unova
+      .auth-showcase-copy
+        p.eyebrow Acceso al sistema
+        h2 Estacionamiento inteligente, en tiempo real.
+        p Gestiona tus vehículos, reserva tu celda favorita y consulta ingresos o facturación desde un panel diseñado para cada rol.
+        ul.auth-showcase-points
+          li
+            span.live-dot(aria-hidden="true")
+            span Disponibilidad de celdas actualizada al instante
+          li
+            span.live-dot(aria-hidden="true")
+            span Reservas rápidas para automóviles y motocicletas
+          li
+            span.live-dot(aria-hidden="true")
+            span Historial, facturas y control operativo unificado
+      .auth-showcase-footer
+        span Palkia Unova · Conexión cifrada con el servidor
+
+    .auth-form-stage
+      button.auth-close(type="button" aria-label="Cerrar formulario" data-close-auth) ×
+      .auth-panel
+        p.auth-brand-line
+          +brandMark(activePage || 'home')
+          strong Palkia Unova
+        h2#auth-title Inicia sesión
+        p.auth-intro#auth-intro Accede con tu correo electrónico y contraseña.
+        p.auth-live-indicator
+          span(aria-hidden="true")
+          | El acceso se valida en línea con el servidor.
+
+        form#login-form.auth-form
+          .form-field
+            label(for="login-email") Correo electrónico
+            input#login-email(
+              type="email"
+              name="email"
+              autocomplete="email"
+              minlength="6"
+              maxlength="254"
+              placeholder="tu@correo.com"
+              aria-describedby="login-email-feedback"
+              required
+            )
+            small.auth-field-feedback#login-email-feedback(data-field-feedback="email" aria-live="polite")
+          .form-field
+            label(for="login-password") Contraseña
+            input#login-password(
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              minlength="1"
+              maxlength="128"
+              placeholder="Ingresa tu contraseña"
+              aria-describedby="login-password-feedback"
+              required
+            )
+            small.auth-field-feedback#login-password-feedback(data-field-feedback="password" aria-live="polite")
+          button.button.button-primary.auth-submit(type="submit") Iniciar sesión
+          p.form-switch
+            | ¿Aún no tienes cuenta?
+            button.text-button(type="button" data-switch-auth="register") Crear cuenta
+          p.form-switch
+            button.text-button(type="button" data-switch-auth="forgot") ¿Olvidaste tu contraseña?
+
+        form#register-form.auth-form(hidden)
+          .auth-form-grid
+            .form-field
+              label(for="register-name") Nombre completo
+              input#register-name(
+                type="text"
+                name="fullName"
+                autocomplete="name"
+                minlength="2"
+                maxlength="80"
+                placeholder="Ej. Ana María Pérez"
+                aria-describedby="name-hint"
+                required
+              )
+              small#name-hint.input-hint De 2 a 80 caracteres.
+            .form-field
+              label(for="register-email") Correo electrónico
+              input#register-email(
+                type="email"
+                name="email"
+                autocomplete="email"
+                minlength="6"
+                maxlength="254"
+                placeholder="tu@correo.com"
+                aria-describedby="register-email-hint"
+                required
+              )
+              small#register-email-hint.input-hint Hasta 254 caracteres.
+            .form-field
+              label(for="register-phone") Teléfono
+              input#register-phone(
+                type="tel"
+                name="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                minlength="7"
+                maxlength="20"
+                pattern="[0-9\\s+\\x2d()]{7,20}"
+                placeholder="Ej. 300 123 4567"
+                aria-describedby="phone-hint"
+                required
+              )
+              small#phone-hint.input-hint De 7 a 15 dígitos (puedes incluir +, espacios o guiones).
+            .form-field
+              label(for="register-document-type") Tipo de documento
+              select#register-document-type(name="documentType" required)
+                option(value="" selected disabled) Selecciona una opción
+                option(value="national-id") Documento nacional de identidad
+                option(value="foreign-resident") Documento de extranjería
+                option(value="passport") Pasaporte
+                option(value="other") Otro documento
+          .form-field
+            label(for="register-password") Contraseña
+            input#register-password(
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="64"
+              placeholder="Mínimo 8 caracteres"
+              aria-describedby="password-hint"
+              required
+            )
+            small#password-hint.input-hint Entre 8 y 64 caracteres.
+          button.button.button-primary.auth-submit(type="submit") Crear cuenta
+          p.form-switch
+            | ¿Ya tienes cuenta?
+            button.text-button(type="button" data-switch-auth="login") Iniciar sesión
+
+        form#forgot-password-form.auth-form(hidden)
+          .form-field
+            label(for="forgot-email") Correo electrónico
+            input#forgot-email(
+              type="email"
+              name="email"
+              autocomplete="email"
+              minlength="6"
+              maxlength="254"
+              placeholder="tu@correo.com"
+              required
+            )
+          button.button.button-primary.auth-submit(type="submit") Enviar instrucciones
+          p.form-switch
+            button.text-button(type="button" data-switch-auth="login") Volver a iniciar sesión
+
+        form#reset-password-form.auth-form(hidden)
+          input#reset-token(type="hidden" name="token")
+          .form-field
+            label(for="reset-password") Nueva contraseña
+            input#reset-password(
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="64"
+              placeholder="Mínimo 8 caracteres"
+              required
+            )
+            small.input-hint Entre 8 y 64 caracteres.
+          button.button.button-primary.auth-submit(type="submit") Guardar contraseña
+
+        section.auth-account#auth-account(hidden)
+          p#auth-account-message
+          a.button.button-primary.auth-submit#dashboard-link(href="/dashboard") Ir a mi panel
+          button.button.button-primary.auth-submit#logout-button(type="button") Cerrar sesión
+
+        p.auth-status#auth-status(role="status" aria-live="polite" hidden)

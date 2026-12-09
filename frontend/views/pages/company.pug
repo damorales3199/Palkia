@@ -1,0 +1,65 @@
+extends ../layouts/main.pug
+
+block content
+  .site-shell
+    include ../partials/site-header.pug
+
+    main#contenido
+      section.page-hero(aria-labelledby="company-title")
+        .container.page-hero-grid
+          .page-hero-copy
+            p.eyebrow Nuestra empresa
+            h1#company-title Un parqueadero que te ayuda a seguir con tu día.
+            p.page-lead En Palkia Unova organizamos la experiencia de estacionamiento para que puedas dejar tu vehículo y continuar con tus planes.
+            a.button.button-primary(href="/servicios")
+              | Conoce nuestros servicios
+              span(aria-hidden="true") →
+          .about-mark.company-mark(aria-hidden="true")
+            svg(viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="84" height="84")
+              defs
+                linearGradient#compHeroGrad(x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse")
+                  stop(offset="0%" stop-color="#c084fc")
+                  stop(offset="100%" stop-color="#06b6d4")
+              path(d="M20 96V38L60 18L100 38V96" stroke="url(#compHeroGrad)" stroke-width="5" stroke-linejoin="round")
+              path(d="M36 52H84M36 68H84M46 96V80H74V96" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round")
+              circle(cx="60" cy="36" r="5" fill="#67e8f9")
+              path(d="M14 96H106" stroke="#ffffff" stroke-width="4" stroke-linecap="round")
+            span.about-mark-caption PALKIA UNOVA
+
+      section.company-story(aria-labelledby="company-story-title" data-reveal)
+        .container.company-story-grid
+          div
+            p.eyebrow Nuestra propuesta
+            h2#company-story-title Atención y organización en cada visita.
+          .company-story-copy
+            p Palkia Unova reúne en un mismo servicio el estacionamiento y herramientas para organizar vehículos, reservas, espacios y movimientos.
+            p Trabajamos para que la información de llegada, permanencia y salida sea clara tanto para quienes visitan el parqueadero como para el equipo que lo opera.
+
+      section.company-values(aria-labelledby="values-title" data-reveal)
+        .container
+          .section-heading
+            p.eyebrow Lo que nos guía
+            h2#values-title Una experiencia sencilla y ordenada.
+          .service-grid
+            article.service-card(data-reveal style="--stagger: 0")
+              span.service-number 01
+              h3 Organización
+              p Información centralizada para gestionar espacios, vehículos y movimientos.
+            article.service-card.service-card-featured(data-reveal style="--stagger: 1")
+              span.service-number 02
+              h3 Claridad
+              p Reservas, tarifas y registros visibles en cada etapa del servicio.
+            article.service-card(data-reveal style="--stagger: 2")
+              span.service-number 03
+              h3 Cercanía
+              p Un parqueadero pensado para acompañarte en tus recorridos cotidianos.
+
+      section.closing(aria-labelledby="company-cta-title")
+        .container.closing-inner
+          div
+            p.eyebrow Palkia Unova
+            h2#company-cta-title Conoce lo que podemos ofrecerte.
+          a.button.button-light(href="/servicios") Ver servicios
+
+    include ../partials/site-footer.pug
+    include ../partials/auth-dialog.pug

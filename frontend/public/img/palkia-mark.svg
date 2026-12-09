@@ -1,0 +1,30 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Palkia Unova</title>
+  <desc>Emblema premium de movilidad y parqueadero inteligente</desc>
+  <defs>
+    <linearGradient id="palkiaBackground" x1="56" y1="32" x2="456" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#26135C"/><stop offset="0.52" stop-color="#6D28D9"/><stop offset="1" stop-color="#D62B93"/>
+    </linearGradient>
+    <linearGradient id="palkiaCore" x1="142" y1="113" x2="370" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C4B5FD"/><stop offset="0.48" stop-color="#67E8F9"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="palkiaGlow" x1="96" y1="86" x2="421" y2="425" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.26"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="palkiaShadow" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#180B43" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="142" fill="url(#palkiaBackground)"/>
+  <circle cx="256" cy="252" r="177" fill="url(#palkiaGlow)"/>
+  <path d="M111 388C150 433 198 456 256 456C314 456 362 433 401 388" stroke="#C4B5FD" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+  <path d="M137 373C169 404 208 421 256 421C304 421 343 404 375 373" stroke="#67E8F9" stroke-opacity="0.7" stroke-width="8" stroke-linecap="round"/>
+  <g filter="url(#palkiaShadow)">
+    <path d="M148 358V176C148 151.7 167.7 132 192 132H257C314.4 132 361 178.6 361 236C361 293.4 314.4 340 257 340H207" stroke="url(#palkiaCore)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M207 207H252C268.6 207 282 220.4 282 237C282 253.6 268.6 267 252 267H207" stroke="#32176F" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M148 358H207" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round"/>
+  </g>
+  <circle cx="388" cy="129" r="31" fill="#67E8F9" fill-opacity="0.16" stroke="#A5F3FC" stroke-width="5"/>
+  <circle cx="388" cy="129" r="10" fill="#CFFAFE"/>
+  <path d="M388 78V61M439 129H456M352 93L340 81M424 93L436 81" stroke="#A5F3FC" stroke-width="7" stroke-linecap="round" stroke-opacity="0.82"/>
+</svg>

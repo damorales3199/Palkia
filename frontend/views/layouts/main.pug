@@ -1,0 +1,17 @@
+doctype html
+html(lang="es")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    meta(name="description" content=description || "Conoce Palkia Unova, un parqueadero pensado para acompañarte en tus recorridos.")
+    meta(name="theme-color" content="#7c3aed")
+    meta(name="csrf-token" content=csrfToken)
+    title= title
+    link(rel="stylesheet" href="/css/main.css")
+    block stylesheets
+  body
+    block content
+    script(src="/js/auth.js" defer)
+    script(src="/js/animations.js" defer)
+    script(src="/js/cells-board.js" defer)
+    block scripts

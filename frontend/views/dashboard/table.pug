@@ -1,0 +1,326 @@
+extends ../layouts/dashboard.pug
+
+block page_content
+  if resource === 'spaces' && spacesMap
+    - var boardMode = 'dashboard'
+    - var boardTitle = 'Plano en vivo de celdas'
+    - var boardSubtitle = 'Selecciona una celda para inspeccionar su estado o realizar acciones rápidas.'
+    include ../partials/parking-cells-board.pug
+
+  if resource === 'users'
+    - var activeUsers = rows.filter((row) => row.estado === 'activo').length
+    - var staffUsers = rows.filter((row) => ['operador', 'vigilante', 'supervisor'].includes(row.rol)).length
+    section.user-directory-hero(aria-labelledby="users-page-title")
+      div
+        p.eyebrow Centro de acceso
+        h2#users-page-title Directorio de usuarios
+        p Gestiona identidades, roles y estados desde un espacio diseñado para operar con claridad.
+      .user-directory-stats
+        .user-stat-card
+          span Total de cuentas
+          strong= rows.length
+        .user-stat-card.is-active
+          span Activas ahora
+          strong= activeUsers
+        .user-stat-card.is-staff
+          span Equipo operativo
+          strong= staffUsers
+
+    section.admin-user-create.user-create-panel.data-panel(aria-labelledby="create-user-title")
+      h2#create-user-title Crear cuenta
+      p.admin-form-description Asigna un rol y define una contraseña inicial para la nueva cuenta.
+      form#admin-user-create.admin-user-form
+        .admin-user-fields
+          .form-field
+            label(for="managed-user-name") Nombre completo
+            input#managed-user-name(type="text" name="fullName" minlength="2" maxlength="80" autocomplete="name" required)
+          .form-field
+            label(for="managed-user-email") Correo electrónico
+            input#managed-user-email(type="email" name="email" maxlength="254" autocomplete="email" required)
+          .form-field
+            label(for="managed-user-role") Rol
+            select#managed-user-role(name="role" required)
+              each role in roles
+                option(value=role.nombre)= role.nombre
+          .form-field
+            label(for="managed-user-password") Contraseña inicial
+            .password-input-wrap
+              input#managed-user-password(type="password" name="password" minlength="8" maxlength="64" autocomplete="new-password" placeholder="Mínimo 8 caracteres" data-password-strength required)
+              button.password-toggle(type="button" data-toggle-password aria-label="Mostrar contraseña") Mostrar
+            .password-strength(aria-live="polite")
+              span(data-password-strength-label) Escribe una contraseña segura
+              .password-strength-track
+                span(data-password-strength-bar)
+        p.input-hint Comparte la contraseña inicial de forma segura con la persona.
+        button.button.button-primary(type="submit") Crear cuenta
+      aside.user-create-preview(aria-label="Vista previa de la nueva cuenta")
+        p.eyebrow Vista previa
+        .user-preview-card
+          .user-preview-top
+            span.user-preview-avatar(data-user-preview-avatar) N
+            span.user-preview-status Cuenta activa
+          strong.user-preview-name(data-user-preview-name) Nuevo usuario
+          span.user-preview-email(data-user-preview-email) correo@ejemplo.com
+          .user-preview-role
+            span Rol asignado
+            strong(data-user-preview-role) administrador
+          p La cuenta quedará disponible inmediatamente después de crearla.
+
+  if resource === 'vehicles'
+    section.admin-user-create.data-panel(aria-labelledby="create-vehicle-title")
+      h2#create-vehicle-title Registrar vehículo
+      form#client-vehicle-create.admin-user-form
+        .admin-user-fields
+          .form-field
+            label(for="vehicle-plate") Placa
+            input#vehicle-plate(type="text" name="plate" minlength="4" maxlength="10" pattern="[A-Za-z0-9\\x2d]{4,10}" required)
+          .form-field
+            label(for="vehicle-type") Tipo
+            select#vehicle-type(name="type" required)
+              option(value="auto") Automóvil
+              option(value="moto") Motocicleta
+          .form-field
+            label(for="vehicle-brand") Marca
+            input#vehicle-brand(type="text" name="brand" maxlength="80" autocomplete="organization" required)
+          .form-field
+            label(for="vehicle-model") Modelo
+            input#vehicle-model(type="text" name="model" maxlength="100" required)
+        button.button.button-primary(type="submit") Guardar vehículo
+
+  if resource === 'reservations'
+    section.admin-user-create.data-panel(aria-labelledby="create-reservation-title")
+      h2#create-reservation-title Solicitar reserva
+      p.admin-form-description Selecciona tu vehículo, un espacio y la hora prevista de llegada. El sistema evita duplicar reservas del mismo espacio y minuto.
+      if formOptions.vehicles.length && formOptions.spaces.length
+        form#client-reservation-create.admin-user-form
+          .admin-user-fields
+            .form-field
+              label(for="reservation-vehicle") Vehículo
+              select#reservation-vehicle(name="vehicleId" required)
+                each vehicle in formOptions.vehicles
+                  option(value=vehicle.id)= [vehicle.placa, vehicle.marca, vehicle.modelo, vehicle.tipo].filter(Boolean).join(' · ')
+            .form-field
+              label(for="reservation-space") Espacio
+              select#reservation-space(name="spaceId" data-space-select required)
+                each space in formOptions.spaces
+                  option(value=space.id data-parking-id=space.parqueadero_id)= `${space.parqueadero} · Espacio ${space.id} (${space.tipo})`
+            .form-field
+              label(for="reservation-date") Fecha y hora previstas
+              input#reservation-date(type="datetime-local" name="dateTime" required)
+            input(type="hidden" name="parkingId" value=formOptions.spaces[0].parqueadero_id)
+          button.button.button-primary(type="submit") Solicitar reserva
+      else
+        p.empty-state Registra un vehículo y configura espacios de parqueadero antes de solicitar una reserva.
+
+  if canManageAccess
+    section.admin-user-create.data-panel(aria-labelledby="check-in-title")
+      h2#check-in-title Registrar ingreso
+      if formOptions.vehicles.length && formOptions.spaces.length
+        form#operator-check-in.admin-user-form
+          .admin-user-fields
+            .form-field
+              label(for="access-vehicle") Vehículo
+              select#access-vehicle(name="vehicleId" required)
+                each vehicle in formOptions.vehicles
+                  option(value=vehicle.id)= [vehicle.placa, vehicle.marca, vehicle.modelo, vehicle.tipo].filter(Boolean).join(' · ')
+            .form-field
+              label(for="access-space") Espacio disponible
+              select#access-space(name="spaceId" data-space-select required)
+                each space in formOptions.spaces
+                  option(value=space.id data-parking-id=space.parqueadero_id)= `${space.parqueadero} · Espacio ${space.id} (${space.tipo})`
+            input(type="hidden" name="parkingId" value=formOptions.spaces[0].parqueadero_id)
+          button.button.button-primary(type="submit") Registrar ingreso
+      else
+        p.empty-state Registra vehículos y configura espacios disponibles antes de procesar ingresos.
+
+  if canReportIncident
+    section.admin-user-create.data-panel(aria-labelledby="create-incident-title")
+      h2#create-incident-title Reportar incidente
+      if formOptions.parkingLots.length
+        form#vigilante-incident-create.admin-user-form
+          .admin-user-fields
+            .form-field
+              label(for="incident-parking") Parqueadero
+              select#incident-parking(name="parkingId" required)
+                each parking in formOptions.parkingLots
+                  option(value=parking.id)= parking.nombre
+            .form-field
+              label(for="incident-description") Descripción
+              textarea#incident-description(name="description" minlength="5" maxlength="2000" rows="3" required)
+          button.button.button-primary(type="submit") Guardar incidente
+      else
+        p.empty-state Configura un parqueadero antes de reportar incidentes.
+
+  if resource === 'tariffs'
+    section.admin-user-create.data-panel(aria-labelledby="create-tariff-title")
+      h2#create-tariff-title Tarifa por hora
+      p.admin-form-description El cobro al registrar una salida redondea hacia arriba cada hora iniciada.
+      form#admin-tariff-create.admin-user-form
+        .admin-user-fields
+          .form-field
+            label(for="tariff-type") Tipo de vehículo
+            select#tariff-type(name="type" required)
+              option(value="auto") Automóvil
+              option(value="moto") Motocicleta
+          .form-field
+            label(for="tariff-price") Precio por hora
+            input#tariff-price(type="number" name="price" min="0.01" max="99999999.99" step="0.01" required)
+        button.button.button-primary(type="submit") Guardar tarifa
+
+  if resource === 'parking'
+    section.admin-user-create.data-panel(aria-labelledby="create-parking-title")
+      h2#create-parking-title Configurar parqueadero
+      p.admin-form-description Al guardar, se crearán automáticamente sus espacios de motos y automóviles.
+      form#admin-parking-create.admin-user-form
+        .admin-user-fields
+          .form-field
+            label(for="parking-name") Nombre
+            input#parking-name(type="text" name="name" maxlength="100" required)
+          .form-field
+            label(for="parking-address") Dirección
+            input#parking-address(type="text" name="address" maxlength="255" required)
+          .form-field
+            label(for="parking-motorcycle-spaces") Espacios para motos
+            input#parking-motorcycle-spaces(type="number" name="motorcycleSpaces" min="0" max="500" step="1" value="0" required)
+          .form-field
+            label(for="parking-car-spaces") Espacios para automóviles
+            input#parking-car-spaces(type="number" name="carSpaces" min="0" max="500" step="1" value="0" required)
+        button.button.button-primary(type="submit") Crear parqueadero
+
+  section.data-panel(class=resource === 'users' ? 'user-table-panel' : '' aria-label=pageTitle)
+    if rows.length
+      .table-list-root(data-list-root)
+        .table-list-toolbar
+          label.table-search
+            span.sr-only Buscar en #{pageTitle}
+            span.table-search-icon(aria-hidden="true") ⌕
+            input(
+              type="search"
+              placeholder=`Buscar en ${pageTitle.toLowerCase()}...`
+              autocomplete="off"
+              data-list-search
+            )
+          .table-list-summary
+            span(data-list-count aria-live="polite") #{rows.length} registros
+            label.table-page-size
+              span Filas
+              select(aria-label="Filas por página" data-list-page-size)
+                option(value="10" selected) 10
+                option(value="25") 25
+                option(value="50") 50
+          button.table-export(type="button" data-list-export) Exportar CSV
+          button.table-clear-search(type="button" data-list-clear hidden) Limpiar búsqueda
+
+        if resource === 'users'
+          .user-filter-bar(aria-label="Filtros rápidos de usuarios" data-user-filters)
+            span.user-filter-label Filtrar por
+            button.user-filter-chip.is-active(type="button" data-user-filter="all") Todos
+            button.user-filter-chip(type="button" data-user-filter="status:activo") Activos
+            button.user-filter-chip(type="button" data-user-filter="status:inactivo") Inactivos
+            button.user-filter-chip(type="button" data-user-filter="role:administrador") Administradores
+            button.user-filter-chip(type="button" data-user-filter="role:cliente") Clientes
+            button.user-filter-chip(type="button" data-user-filter="role:operador") Operación
+
+        if resource === 'users'
+          .user-view-controls(role="group" aria-label="Cambiar vista")
+            button.user-view-button.is-active(type="button" data-user-view="cards") Tarjetas
+            button.user-view-button(type="button" data-user-view="table") Tabla
+          .user-card-grid(data-user-card-grid)
+            each row in rows
+              article.user-card(data-user-card data-user-id=row.id data-user-role=row.rol data-user-status=row.estado)
+                .user-card-header
+                  span.user-card-avatar= row.nombre ? row.nombre.charAt(0).toUpperCase() : '?'
+                  span.user-status-badge(class=`status-${row.estado}`)= row.estado
+                .user-card-identity
+                  strong= row.nombre
+                  span= row.correo
+                .user-card-details
+                  span Rol
+                  strong.user-role-badge(class=`role-${row.rol}`)= row.rol
+                form.admin-user-update.user-card-actions(data-user-id=row.id)
+                  label.sr-only(for=`card-role-${row.id}`) Rol de #{row.nombre}
+                  select(id=`card-role-${row.id}` name="roleId" aria-label=`Rol de ${row.nombre}`)
+                    each role in roles
+                      option(value=role.id selected=(Number(role.id) === Number(row.role_id)))= role.nombre
+                  label.sr-only(for=`card-status-${row.id}`) Estado de #{row.nombre}
+                  select(id=`card-status-${row.id}` name="status" aria-label=`Estado de ${row.nombre}`)
+                    option(value="activo" selected=(row.estado === 'activo')) Activo
+                    option(value="inactivo" selected=(row.estado === 'inactivo')) Inactivo
+                  button.button.button-secondary(type="submit") Guardar cambios
+
+        .table-scroll
+          table.data-table(data-list-table)
+            thead
+              tr
+                each column, columnIndex in columns
+                  th(scope="col" aria-sort="none")
+                    button.table-sort(type="button" data-list-sort=columnIndex)
+                      span= column.label
+                      span.table-sort-icon(aria-hidden="true") ↕
+                if resource === 'users' || resource === 'vehicles' || resource === 'reservations' || canManageAccess
+                  th(scope="col") Acciones
+            tbody
+              each row, rowIndex in rows
+                tr.user-row(data-user-id=row.id data-user-role=row.rol data-user-status=row.estado style=`--row-stagger: ${rowIndex}`)
+                  each column in columns
+                    td(class=column.key === 'rol' ? 'user-role-cell' : column.key === 'estado' ? 'user-status-cell' : '')
+                      if resource === 'users' && column.key === 'nombre'
+                        .user-name-cell
+                          span.user-avatar(aria-hidden="true")= row.nombre ? row.nombre.charAt(0).toUpperCase() : '?'
+                          span= row[column.key] === null ? '—' : row[column.key]
+                      else if column.key === 'rol'
+                        span.user-role-badge(class=`role-${row[column.key]}`)= row[column.key]
+                      else if column.key === 'estado'
+                        span.user-status-badge(class=`status-${row[column.key]}`)= row[column.key]
+                      else
+                        = row[column.key] === null ? '—' : row[column.key]
+                  if resource === 'users'
+                    td
+                      form.admin-user-update(data-user-id=row.id)
+                        label.sr-only(for=`role-${row.id}`) Rol de #{row.nombre}
+                        select(id=`role-${row.id}` name="roleId" aria-label=`Rol de ${row.nombre}`)
+                          each role in roles
+                            option(value=role.id selected=(Number(role.id) === Number(row.role_id)))= role.nombre
+                        label.sr-only(for=`status-${row.id}`) Estado de #{row.nombre}
+                        select(id=`status-${row.id}` name="status" aria-label=`Estado de ${row.nombre}`)
+                          option(value="activo" selected=(row.estado === 'activo')) Activo
+                          option(value="inactivo" selected=(row.estado === 'inactivo')) Inactivo
+                        button.button.button-secondary(type="submit") Guardar
+                  if resource === 'vehicles'
+                    td
+                      if row.can_delete
+                        form.resource-delete-form(data-endpoint=`/api/client/vehicles/${row.id}` data-confirm="¿Seguro que deseas eliminar este vehículo?")
+                          button.button.button-secondary(type="submit") Eliminar
+                      else
+                        span Registro asociado a historial
+                  if resource === 'reservations'
+                    td
+                      if row.can_cancel
+                        form.resource-action-form(data-endpoint=`/api/client/reservations/${row.id}/cancel` data-method="PATCH" data-confirm="¿Quieres cancelar esta reserva?")
+                          button.button.button-secondary(type="submit") Cancelar
+                      else
+                        span Sin acciones disponibles
+                  if canManageAccess
+                    td
+                      if row.is_open
+                        form.resource-action-form(data-endpoint=`/api/operator/access/${row.movimiento}/checkout`)
+                          label.sr-only(for=`payment-${row.movimiento}`) Método de pago del movimiento #{row.movimiento}
+                          select(id=`payment-${row.movimiento}` name="paymentMethod" required)
+                            option(value="efectivo") Efectivo
+                            option(value="tarjeta") Tarjeta
+                            option(value="transferencia") Transferencia
+                          button.button.button-secondary(type="submit") Registrar salida y cobro
+                      else
+                        span Movimiento cerrado
+
+        p.table-no-results(role="status" data-list-empty hidden) No hay registros que coincidan con la búsqueda.
+        nav.table-pagination(aria-label="Paginación de la tabla" data-list-pagination)
+          span(data-list-page-label aria-live="polite") Página 1
+          .table-pagination-actions
+            button.button.button-secondary(type="button" data-list-prev disabled) Anterior
+            button.button.button-secondary(type="button" data-list-next) Siguiente
+    else
+      .empty-state-box
+        span.empty-state-mark(aria-hidden="true") PU
+        h2 Aún no hay información
+        p= emptyMessage
