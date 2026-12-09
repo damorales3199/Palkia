@@ -462,11 +462,11 @@ function validateManagedField(input) {
   let valid = input.checkValidity();
   let message = '';
   if (input.name === 'firstName' || input.name === 'lastName') {
-    valid = /^[\\p{L}][\\p{L}\\s'’-]{1,39}$/u.test(input.value.trim());
+    valid = /^[\p{L}][\p{L}\s'’-]{1,39}$/u.test(input.value.trim());
     message = valid ? 'Correcto.' : 'Ingresa al menos 2 letras.';
   } else if (input.name === 'phone') {
-    const digits = input.value.replace(/\\D/g, '');
-    valid = digits.length >= 7 && digits.length <= 15 && /^[0-9\\s+()\\-]+$/.test(input.value);
+    const digits = input.value.replace(/\D/g, '');
+    valid = digits.length >= 7 && digits.length <= 15 && /^[0-9\s+()\-]+$/.test(input.value);
     message = valid ? 'Celular válido.' : 'Ingresa entre 7 y 15 dígitos.';
   } else if (input.name === 'email') {
     valid = input.validity.valid;
@@ -475,6 +475,7 @@ function validateManagedField(input) {
     valid = Boolean(input.value);
     message = valid ? 'Tipo seleccionado.' : 'Selecciona un tipo de documento.';
   }
+  input.setCustomValidity(input.value && !valid ? message : '');
   field.classList.toggle('has-error', Boolean(input.value) && !valid);
   field.classList.toggle('is-valid', Boolean(input.value) && valid);
   let feedback = field.querySelector('[data-validation-feedback]');
