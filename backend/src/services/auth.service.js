@@ -128,17 +128,14 @@ async function createManagedAccount(input) {
     throw new ValidationError('Selecciona un rol válido.');
   }
 
-  const rawPhone = input.phone === '' || input.phone === undefined ? null : normalizePhone(input.phone);
-  if (rawPhone !== null && !/^[0-9]{7,15}$/.test(rawPhone)) {
-    throw new ValidationError('El teléfono debe contener entre 7 y 15 dígitos.');
+  const phone = normalizePhone(input.phone);
+  if (!/^[0-9]{7,15}$/.test(phone)) {
+    throw new ValidationError('El celular debe contener entre 7 y 15 dígitos.');
   }
-  const phone = rawPhone;
 
-  const documentType = input.documentType === '' || input.documentType === undefined
-    ? null
-    : input.documentType;
-  if (documentType !== null && (typeof documentType !== 'string' || !DOCUMENT_TYPES.has(documentType))) {
-    throw new ValidationError('Selecciona un tipo de documento válido.');
+  const documentType = input.documentType;
+  if (typeof documentType !== 'string' || !DOCUMENT_TYPES.has(documentType)) {
+    throw new ValidationError('Selecciona cédula de ciudadanía o cédula de extranjería.');
   }
 
   const passwordHash = await hashPassword(password);
