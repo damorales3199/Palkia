@@ -13,11 +13,14 @@ block content
         span.brand-name
           strong Palkia
           span Unova
+      button.dashboard-menu-toggle(type="button" aria-expanded="false" aria-controls="dashboard-navigation" data-dashboard-menu-toggle)
+        span(aria-hidden="true")
+        | Menú del panel
       .dashboard-role-seal(aria-label=`Rol ${roleLabel}`)
         span= roleLabel.charAt(0)
         strong= roleLabel
       .sidebar-caption Área de trabajo
-      nav.dashboard-nav(aria-label="Navegación del panel")
+      nav.dashboard-nav#dashboard-navigation(aria-label="Navegación del panel" data-dashboard-navigation)
         each item in navItems
           a.dashboard-nav-link(href=item.path class=currentUrl === item.path ? 'is-active' : '')
             span.nav-indicator(aria-hidden="true")
