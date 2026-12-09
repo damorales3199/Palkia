@@ -10,7 +10,11 @@ header.site-header
         span.brand-name
           strong Palkia
           span Unova
-      .nav-links
+      button.site-menu-toggle(type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation" data-site-menu-toggle)
+        span(aria-hidden="true")
+        span(aria-hidden="true")
+        span(aria-hidden="true")
+      .nav-links#site-navigation(data-site-navigation)
         a(href="/" aria-current=activePage === 'home' ? 'page' : null) Inicio
         a(href="/empresa" aria-current=activePage === 'company' ? 'page' : null) Empresa
         a(href="/servicios" aria-current=activePage === 'services' ? 'page' : null) Servicios

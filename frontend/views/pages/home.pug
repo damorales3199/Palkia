@@ -69,15 +69,6 @@ block content
                   path(d="M22 57H54M29 63H47" stroke="#c4b5fd" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round")
                   circle(cx="58" cy="15" r="4" fill="#67e8f9")
                   circle(cx="58" cy="15" r="7" stroke="#67e8f9" stroke-opacity="0.3" stroke-width="2")
-              .hero-control-actions(aria-label="Acciones del control inteligente")
-                button.hero-control-action(type="button" data-hero-map-filter="disponible" aria-controls="mapa-celdas")
-                  span.hero-control-value(data-hero-count="available") —
-                  span espacios libres
-                  span(aria-hidden="true") →
-                button.hero-control-action(type="button" data-hero-map-filter="ocupado" aria-controls="mapa-celdas")
-                  span.hero-control-value(data-hero-count="occupied") —
-                  span ocupados
-                  span(aria-hidden="true") →
               .hero-showcase-hud
                 .hud-badge
                   span.live-dot(aria-hidden="true")
@@ -110,19 +101,11 @@ block content
             strong 24/7
             span Monitoreo operativo
           .home-trust-item
-            strong En vivo
-            span Disponibilidad actualizada
+            strong Servicio
+            span Atención organizada
           .home-trust-item
             strong 5 perfiles
             span Una experiencia por rol
-
-      section#mapa-celdas.home-cells-section(aria-label="Disponibilidad de celdas en vivo" data-reveal)
-        .container
-          - var boardMode = 'public'
-          - var role = 'public'
-          - var boardTitle = 'Disponibilidad de celdas en tiempo real'
-          - var boardSubtitle = 'Explora nuestras zonas para autos y motos, filtra por disponibilidad y selecciona una celda libre para reservar.'
-          include ../partials/parking-cells-board.pug
 
       section#roles.role-preview(aria-labelledby="roles-title" data-reveal)
         .container

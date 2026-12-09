@@ -75,18 +75,13 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
         form#register-form.auth-form(hidden)
           .auth-form-grid
             .form-field
-              label(for="register-name") Nombre completo
-              input#register-name(
-                type="text"
-                name="fullName"
-                autocomplete="name"
-                minlength="2"
-                maxlength="80"
-                placeholder="Ej. Ana María Pérez"
-                aria-describedby="name-hint"
-                required
-              )
-              small#name-hint.input-hint De 2 a 80 caracteres.
+              label(for="register-first-name") Nombres
+              input#register-first-name(type="text" name="firstName" autocomplete="given-name" minlength="2" maxlength="40" placeholder="Ej. Ana María" aria-describedby="register-first-name-feedback" required)
+              small#register-first-name-feedback.auth-field-feedback(data-validation-feedback aria-live="polite")
+            .form-field
+              label(for="register-last-name") Apellidos
+              input#register-last-name(type="text" name="lastName" autocomplete="family-name" minlength="2" maxlength="40" placeholder="Ej. Pérez Gómez" aria-describedby="register-last-name-feedback" required)
+              small#register-last-name-feedback.auth-field-feedback(data-validation-feedback aria-live="polite")
             .form-field
               label(for="register-email") Correo electrónico
               input#register-email(
@@ -99,7 +94,7 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
                 aria-describedby="register-email-hint"
                 required
               )
-              small#register-email-hint.input-hint Hasta 254 caracteres.
+              small#register-email-hint.auth-field-feedback(data-validation-feedback aria-live="polite") Hasta 254 caracteres.
             .form-field
               label(for="register-phone") Teléfono
               input#register-phone(
@@ -114,15 +109,14 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
                 aria-describedby="phone-hint"
                 required
               )
-              small#phone-hint.input-hint De 7 a 15 dígitos (puedes incluir +, espacios o guiones).
+              small#phone-hint.auth-field-feedback(data-validation-feedback aria-live="polite") De 7 a 15 dígitos (puedes incluir +, espacios o guiones).
             .form-field
               label(for="register-document-type") Tipo de documento
               select#register-document-type(name="documentType" required)
                 option(value="" selected disabled) Selecciona una opción
-                option(value="national-id") Documento nacional de identidad
-                option(value="foreign-resident") Documento de extranjería
-                option(value="passport") Pasaporte
-                option(value="other") Otro documento
+                option(value="national-id") Cédula de ciudadanía
+                option(value="foreign-resident") Cédula de extranjería
+              small#register-document-feedback.auth-field-feedback(data-validation-feedback aria-live="polite")
           .form-field
             label(for="register-password") Contraseña
             input#register-password(
@@ -135,7 +129,7 @@ dialog.auth-dialog.auth-dialog-fullscreen#auth-dialog(aria-labelledby="auth-titl
               aria-describedby="password-hint"
               required
             )
-            small#password-hint.input-hint Entre 8 y 64 caracteres.
+            small#password-hint.auth-field-feedback(data-validation-feedback aria-live="polite") Entre 8 y 64 caracteres.
           button.button.button-primary.auth-submit(type="submit") Crear cuenta
           p.form-switch
             | ¿Ya tienes cuenta?
