@@ -418,7 +418,7 @@ if (createUserForm) {
       await requestJson('/api/admin/users', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(createUserForm).entries()))
+        body: JSON.stringify(managedUserPayload())
       });
       window.location.reload();
     } catch (error) {
@@ -447,3 +447,55 @@ document.querySelectorAll('.admin-user-update').forEach((form) => {
     }
   });
 });
+
+function managedUserPayload() {
+  const data = Object.fromEntries(new FormData(createUserForm).entries());
+  data.fullName = [data.firstName, data.lastName].filter(Boolean).join(' ').trim();
+  delete data.firstName;
+  delete data.lastName;
+  return data;
+}
+
+function validateManagedField(input) {
+  const field = input.closest('.form-field');
+  if (!field) return;
+  let valid = input.checkValidity();
+  let message = '';
+  if (input.name === 'firstName' || input.name === 'lastName') {
+    valid = /^[\\p{L}][\\p{L}\\s'’-]{1,39}$/u.test(input.value.trim());
+    message = valid ? 'Correcto.' : 'Ingresa al menos 2 letras.';
+  } else if (input.name === 'phone') {
+    const digits = input.value.replace(/\\D/g, '');
+    valid = digits.length >= 7 && digits.length <= 15 && /^[0-9\\s+()\\-]+$/.test(input.value);
+    message = valid ? 'Celular válido.' : 'Ingresa entre 7 y 15 dígitos.';
+  } else if (input.name === 'email') {
+    valid = input.validity.valid;
+    message = valid ? 'Correo válido.' : 'Escribe un correo válido.';
+  } else if (input.name === 'documentType') {
+    valid = Boolean(input.value);
+    message = valid ? 'Tipo seleccionado.' : 'Selecciona un tipo de documento.';
+  }
+  field.classList.toggle('has-error', Boolean(input.value) && !valid);
+  field.classList.toggle('is-valid', Boolean(input.value) && valid);
+  let feedback = field.querySelector('[data-validation-feedback]');
+  if (!feedback) {
+    feedback = document.createElement('small');
+    feedback.className = 'field-validation-message';
+    feedback.dataset.validationFeedback = '';
+    feedback.setAttribute('aria-live', 'polite');
+    field.appendChild(feedback);
+  }
+  feedback.textContent = input.value || input.tagName === 'SELECT' ? message : '';
+}
+if (createUserForm) {
+  createUserForm.querySelectorAll('input:not([type="password"]), select').forEach((input) => {
+    input.addEventListener('input', () => validateManagedField(input));
+    input.addEventListener('change', () => validateManagedField(input));
+    input.addEventListener('blur', () => {
+      if (!input.value) {
+        validateManagedField(input);
+        input.closest('.form-field')?.classList.add('has-error');
+      }
+    });
+  });
+}
