@@ -9,7 +9,7 @@ const scrypt = promisify(crypto.scrypt);
 const SCRYPT_OPTIONS = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 const SALT_BYTES = 16;
 const KEY_BYTES = 64;
-const DOCUMENT_TYPES = new Set(['national-id', 'foreign-resident', 'passport', 'other']);
+const DOCUMENT_TYPES = new Set(['national-id', 'foreign-resident']);
 
 class ValidationError extends Error {}
 
@@ -128,14 +128,17 @@ async function createManagedAccount(input) {
     throw new ValidationError('Selecciona un rol válido.');
   }
 
-  const phone = normalizePhone(input.phone);
-  if (!/^[0-9]{7,15}$/.test(phone)) {
-    throw new ValidationError('El celular debe contener entre 7 y 15 dígitos.');
+  const rawPhone = input.phone === '' || input.phone === undefined ? null : normalizePhone(input.phone);
+  if (rawPhone !== null && !/^[0-9]{7,15}$/.test(rawPhone)) {
+    throw new ValidationError('El teléfono debe contener entre 7 y 15 dígitos.');
   }
+  const phone = rawPhone;
 
-  const documentType = input.documentType;
-  if (typeof documentType !== 'string' || !['national-id', 'foreign-resident'].includes(documentType)) {
-    throw new ValidationError('Selecciona cédula de ciudadanía o cédula de extranjería.');
+  const documentType = input.documentType === '' || input.documentType === undefined
+    ? null
+    : input.documentType;
+  if (documentType !== null && (typeof documentType !== 'string' || !DOCUMENT_TYPES.has(documentType))) {
+    throw new ValidationError('Selecciona un tipo de documento válido.');
   }
 
   const passwordHash = await hashPassword(password);
