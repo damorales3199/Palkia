@@ -32,8 +32,20 @@ block page_content
       form#admin-user-create.admin-user-form
         .admin-user-fields
           .form-field
-            label(for="managed-user-name") Nombre completo
-            input#managed-user-name(type="text" name="fullName" minlength="2" maxlength="80" autocomplete="name" required)
+            label(for="managed-user-first-name") Nombres
+            input#managed-user-first-name(type="text" name="firstName" minlength="2" maxlength="40" autocomplete="given-name" required)
+          .form-field
+            label(for="managed-user-last-name") Apellidos
+            input#managed-user-last-name(type="text" name="lastName" minlength="2" maxlength="40" autocomplete="family-name" required)
+          .form-field
+            label(for="managed-user-phone") Celular
+            input#managed-user-phone(type="tel" name="phone" inputmode="tel" autocomplete="tel" minlength="7" maxlength="20" pattern="[0-9\\s+\\x2d()]{7,20}" required)
+          .form-field
+            label(for="managed-user-document-type") Tipo de documento
+            select#managed-user-document-type(name="documentType" required)
+              option(value="" selected disabled) Selecciona una opción
+              option(value="national-id") Cédula de ciudadanía
+              option(value="foreign-resident") Cédula de extranjería
           .form-field
             label(for="managed-user-email") Correo electrónico
             input#managed-user-email(type="email" name="email" maxlength="254" autocomplete="email" required)
