@@ -131,11 +131,11 @@ if (authDialog) {
     let valid = input.checkValidity();
     let message = '';
     if (input.name === 'firstName' || input.name === 'lastName') {
-      valid = /^[\\p{L}][\\p{L}\\s'’-]{1,39}$/u.test(input.value.trim());
+      valid = /^[\p{L}][\p{L}\s'’-]{1,39}$/u.test(input.value.trim());
       message = valid ? 'Correcto.' : 'Escribe al menos 2 letras; puedes usar tildes y espacios.';
     } else if (input.name === 'phone') {
-      const digits = input.value.replace(/\\D/g, '');
-      valid = digits.length >= 7 && digits.length <= 15 && /^[0-9\\s+()\\-]+$/.test(input.value);
+      const digits = input.value.replace(/\D/g, '');
+      valid = digits.length >= 7 && digits.length <= 15 && /^[0-9\s+()\-]+$/.test(input.value);
       message = valid ? 'Número válido.' : 'Ingresa entre 7 y 15 dígitos.';
     } else if (input.name === 'email') {
       valid = input.validity.valid;
@@ -147,6 +147,7 @@ if (authDialog) {
       valid = Boolean(input.value);
       message = valid ? 'Tipo de documento seleccionado.' : 'Selecciona un tipo de documento.';
     }
+    input.setCustomValidity(input.value && !valid ? message : '');
     input.parentElement.classList.toggle('has-error', Boolean(input.value) && !valid);
     input.parentElement.classList.toggle('is-valid', Boolean(input.value) && valid);
     feedback.textContent = input.value || input.tagName === 'SELECT' ? message : '';
