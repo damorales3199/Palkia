@@ -116,6 +116,57 @@ if (authDialog) {
       input.addEventListener('blur', () => updateLoginField(input, feedback, true));
     });
 
+
+  function registrationPayload(form) {
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.fullName = [data.firstName, data.lastName].filter(Boolean).join(' ').trim();
+    delete data.firstName;
+    delete data.lastName;
+    return data;
+  }
+
+  function validateLiveField(input) {
+    const feedback = input.parentElement.querySelector('[data-validation-feedback]');
+    if (!feedback) return true;
+    let valid = input.checkValidity();
+    let message = '';
+    if (input.name === 'firstName' || input.name === 'lastName') {
+      valid = /^[\\p{L}][\\p{L}\\s'’-]{1,39}$/u.test(input.value.trim());
+      message = valid ? 'Correcto.' : 'Escribe al menos 2 letras; puedes usar tildes y espacios.';
+    } else if (input.name === 'phone') {
+      const digits = input.value.replace(/\\D/g, '');
+      valid = digits.length >= 7 && digits.length <= 15 && /^[0-9\\s+()\\-]+$/.test(input.value);
+      message = valid ? 'Número válido.' : 'Ingresa entre 7 y 15 dígitos.';
+    } else if (input.name === 'email') {
+      valid = input.validity.valid;
+      message = valid ? 'Correo válido.' : 'Escribe un correo electrónico válido.';
+    } else if (input.name === 'password') {
+      valid = input.value.length >= 8 && input.value.length <= 64;
+      message = valid ? 'Longitud correcta.' : 'La contraseña debe tener entre 8 y 64 caracteres.';
+    } else if (input.name === 'documentType') {
+      valid = Boolean(input.value);
+      message = valid ? 'Tipo de documento seleccionado.' : 'Selecciona un tipo de documento.';
+    }
+    input.parentElement.classList.toggle('has-error', Boolean(input.value) && !valid);
+    input.parentElement.classList.toggle('is-valid', Boolean(input.value) && valid);
+    feedback.textContent = input.value || input.tagName === 'SELECT' ? message : '';
+    return valid;
+  }
+
+  registerForm.querySelectorAll('input, select').forEach((input) => {
+    input.addEventListener('input', () => validateLiveField(input));
+    input.addEventListener('change', () => validateLiveField(input));
+    input.addEventListener('blur', () => {
+      if (!input.value) {
+        const feedback = input.parentElement.querySelector('[data-validation-feedback]');
+        if (feedback) feedback.textContent = 'Este campo es obligatorio.';
+        input.parentElement.classList.add('has-error');
+      } else {
+        validateLiveField(input);
+      }
+    });
+  });
+
   async function requestJson(url, options = {}) {
     let response;
     try {
@@ -221,7 +272,7 @@ if (authDialog) {
         const result = await requestJson(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+          body: JSON.stringify(form === registerForm ? registrationPayload(form) : Object.fromEntries(new FormData(form).entries()))
         });
         window.location.assign(result.user.dashboardUrl || '/dashboard');
       } catch (error) {
